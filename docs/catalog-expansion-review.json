@@ -2,8 +2,8 @@
   "checked_at": "2026-10-25",
   "next_review": "2026-11-25",
   "baseline_main": "6d530add7680a5e45fd56f00712f06c689c82681",
-  "scope": "51 new documented resources; existing MemProcFS, PyLingual, boofuzz and Keystone descriptions and execution evidence are preserved",
-  "evidence_boundary": "Primary-source/document walkthroughs; no execution verification is claimed for these 51 records. Existing execution examples remain separately scoped.",
+  "scope": "51 resources from the original documented expansion; existing MemProcFS, PyLingual, boofuzz and Keystone descriptions and execution evidence are preserved",
+  "evidence_boundary": "Primary-source/document walkthroughs unless a record explicitly states a bounded reproduction. WhatsABI 0.30.0 now has a focused synthetic-bytecode example; this does not verify the complete resource or other catalog records.",
   "license_boundary": "API values are metadata, not a complete audit of bundled code, samples, codecs or hardware licenses.",
   "records": [
     {
@@ -600,13 +600,13 @@
     {
       "name": "WhatsABI",
       "url": "https://github.com/shazow/whatsabi",
-      "description": "TypeScript library for inferring Ethereum ABI entries and resolving proxy metadata from bytecode; inferred signatures and types are not original-source recovery.",
-      "checked_at": "2026-10-25",
-      "next_review": "2026-11-25",
-      "evidence_type": "documented",
-      "execution_verified": false,
+      "description": "TypeScript library for inferring Ethereum ABI entries and resolving proxy metadata from bytecode; selector candidates can be recovered even when jump targets are malformed, and inferred signatures and types are not original-source recovery.",
+      "checked_at": "2026-12-01",
+      "next_review": "2027-01-01",
+      "evidence_type": "reproduced",
+      "execution_verified": true,
       "task_and_output": "TypeScript library for inferring Ethereum ABI entries and resolving proxy metadata from bytecode",
-      "constraints": " inferred signatures and types are not original-source recovery.",
+      "constraints": "Inferred signatures and types are not original-source recovery. The resource-intake example pins 0.30.0: a valid hand-built dispatcher yields the keccak prefixes of foo() and bar(uint256) and two function ABI entries without names or input types. Malformed jump targets still yield selectors but no ABI; a lone PUSH4 without JUMPI is ignored. No proxy resolution, provider, or signature lookup is exercised.",
       "sources": [
         "https://raw.githubusercontent.com/shazow/whatsabi/eefa62383640b9056aade49d1d5ed2206ffcdb3b/README.md"
       ],
@@ -619,7 +619,9 @@
         "tag": "v0.30.0",
         "published_at": "2026-10-19T14:05:54Z",
         "url": "https://github.com/shazow/whatsabi/releases/tag/v0.30.0"
-      }
+      },
+      "reproduction": "examples/resource-intake/README.md",
+      "reproduced_scope": "The resource-intake example pins 0.30.0: a valid hand-built dispatcher yields the keccak prefixes of foo() and bar(uint256) and two function ABI entries without names or input types. Malformed jump targets still yield selectors but no ABI; a lone PUSH4 without JUMPI is ignored. No proxy resolution, provider, or signature lookup is exercised."
     },
     {
       "name": "Netzob",
