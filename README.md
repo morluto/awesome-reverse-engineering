@@ -111,6 +111,7 @@ Find a tool by the work you need to do. Each entry describes its purpose; commer
 - [rev.ng](https://github.com/revng/revng) - LLVM- and QEMU-based binary-analysis framework and decompiler for inspecting and transforming native code; source builds need its documented toolchain.
 - [Rizin](https://github.com/rizinorg/rizin) - Reverse-engineering framework with command-line analysis and reusable libraries.
 - [Rubber Room](https://binarybacktrace.com/tools/rubber_room) - Browser PE workbench with x86-64 disassembly, partial Win32 API emulation and experimental C-like pseudocode that may omit program logic; alpha.
+- [Windissect](https://github.com/razecrs/windissect) - Windows/Linux x64 PE/PDB analyzer and C/C++/Rust interface generator with evidence tied to a specific binary build, candidate output and build diffs; typed recovery needs a matching PDB, and runtime probing is Windows-only.
 
 ## Debuggers
 
