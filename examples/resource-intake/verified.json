@@ -1,9 +1,9 @@
 {
-  "checked_at": "2026-11-09T05:11:41.941025+00:00",
+  "checked_at": "2026-12-01T12:36:22.634153+00:00",
   "host": {
-    "platform": "Linux-6.1.0-54-cloud-amd64-x86_64-with-glibc2.36",
-    "python": "3.11.15",
-    "javac": "javac 17.0.21",
+    "platform": "Linux-6.1.0-56-cloud-amd64-x86_64-with-glibc2.36",
+    "python": "3.11.2",
+    "javac": "javac 17.0.21.1",
     "node": "v20.20.2"
   },
   "results": [
@@ -78,6 +78,30 @@
       "version": "5.3.1.0",
       "result": "passed",
       "scope": "Synthetic 16-bit serial check: blocking-clause enumeration finds exactly the three serials a brute-force search finds; an arithmetic >> in place of LShR finds only the one with the top bit clear; model_completion adds a default value to the model"
+    },
+    {
+      "name": "oletools",
+      "version": "0.60.2",
+      "result": "passed",
+      "scope": "Synthetic RTF with an embedded OLE1 Package: RtfObjParser recovers filename and payload across clean and obfuscated (whitespace + \\bin0) hex; plain RTF yields 0 objects; non-OLE1 \\objdata still yields an object with is_ole=False and is_package=False"
+    },
+    {
+      "name": "WhatsABI",
+      "version": "0.30.0",
+      "result": "passed",
+      "scope": "Hand-built valid EVM dispatcher: expected keccak256 selector prefixes and two function ABI entries without names/types; malformed targets still yield selectors but no ABI; a PUSH4 with no JUMPI is ignored; no provider or signature lookup"
+    },
+    {
+      "name": "LIEF",
+      "version": "0.16.6",
+      "result": "passed",
+      "scope": "Hand-built ELF64 EXEC with one LOAD segment and no section headers; wrong magic returns None; a 20-byte prefix still returns a binary with entry 0 and no segments"
+    },
+    {
+      "name": "unblob",
+      "version": "26.6.4",
+      "result": "passed",
+      "scope": "ZIPHandler on a stdlib ZIP after 40 bytes of padding: exact chunk bounds; missing EOCD and incorrect archive-relative origin raise InvalidInputFormat; a corrupt local-header magic still carves but stdlib ZipFile.read rejects it; no extraction or full scanner"
     }
   ],
   "inputs": [
@@ -114,12 +138,24 @@
       "sha256": "28371a05c81ddf4af7515350adf3868b40e6584880abc490bc7b0f393f7804fb"
     },
     {
+      "path": "whatsabi/probe.mjs",
+      "sha256": "90e07ed8e3e58e32f447f7f96f3e8f6140d9dae52bc9133936cd250b43e2d63a"
+    },
+    {
+      "path": "whatsabi/package.json",
+      "sha256": "eda1db6fa59021633831c208bacec2d2fe7104643c84c50103a6a33a891d164e"
+    },
+    {
+      "path": "whatsabi/package-lock.json",
+      "sha256": "e89e352de285a87eb7387ece37fd269f0b0e5f0e336c4a907449f8513452b886"
+    },
+    {
       "path": "verify.py",
-      "sha256": "17256dc1097a69370defd3d542203c4f1824a26669099ec8e4e29f43cf0b4f1a"
+      "sha256": "38ea58de16a74f4fa72020619d8c5c3012e7b3ff4be1a04dfd9650710c3add59"
     },
     {
       "path": "requirements.txt",
-      "sha256": "5728a49e5174963eb193e92d03c2259134bfbcbd7f87454b0db486120c7becab"
+      "sha256": "f47666d605deb12626d6eeb0fcd5e8a54bb262071fe13fe0efea8d737e354167"
     }
   ],
   "golden_hex": "534d4b310500017472616365",
@@ -172,11 +208,11 @@
     "hbc_sha256": {
       "98": {
         "g0": "d1ceacc1f40097b798abf4eeaf8f2f0a663afa9ed8d8fdd5f2b2d99ee2e422a8",
-        "g1": "43afa6eb92edc690171b57fa404575e07a709e3aaec419fac50a3cb92817914a"
+        "g1": "2741667d18283ec9ea283516311f97ca135de45ee4732ec72713ab41c7b65275"
       },
       "99": {
         "g0": "f51e55203c85ab6fd016ab83862f81aa61cc2f441087c10ef712c2148bf7b57d",
-        "g1": "e1264ff83d8824fdff43601f64162dcd27f1622c18bff277ef13b7be3977ddd0"
+        "g1": "4612cc6276e6471bb7efb0b4ace02de52d2f3c9c8577b948a1decc24b4ad45d6"
       }
     },
     "original_output": "even:negative:25",
@@ -215,6 +251,52 @@
     "arithmetic_shift_serials": [
       "0x1bb9"
     ]
+  },
+  "oletools": {
+    "rtf_sha256": "85897e051092c427a0895200b62acf606c98da66d06c1dab50af51cd119bd193",
+    "payload_sha256": "2497af633904cd0fb296cc14bbf445ed225b05d589a1e5abbec43d737670b980",
+    "filename": "probe.txt"
+  },
+  "whatsabi": {
+    "selectors": [
+      "0xc2985578",
+      "0x0423a132"
+    ],
+    "abi": [
+      {
+        "type": "function",
+        "selector": "0xc2985578",
+        "payable": true,
+        "stateMutability": "payable"
+      },
+      {
+        "type": "function",
+        "selector": "0x0423a132",
+        "payable": true,
+        "stateMutability": "payable"
+      }
+    ],
+    "malformed": {
+      "selectors": [
+        "0xc2985578",
+        "0x0423a132"
+      ],
+      "abi": []
+    },
+    "lone_push4": [],
+    "version": "0.30.0"
+  },
+  "lief": {
+    "sha256": "9d2f259f67b79797d14cec9f5f4664b4bffaa4cab41b34a490b9133dd22f46cc",
+    "entry": "0x401000"
+  },
+  "unblob": {
+    "zip_sha256": "78b778cea188a369c8635b6744349505d0f45efaaf1f579b100dcf113d6dd24d",
+    "start": 40,
+    "end": 170,
+    "corrupt_local_header_sha256": "0ab848397517fe6f983d82961c9d9568be440cefba5da1e1b57bf031372ca782",
+    "corrupt_local_header_carved": true,
+    "corrupt_local_header_read_rejected": true
   },
   "esptool": {
     "image_sha256": "57c7723bbb04b780c42ca98e756f1706a1bf6bf874f6f748f4897475645a9079",

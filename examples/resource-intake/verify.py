@@ -1,4 +1,4 @@
-"""Reproduce twelve narrow resource examples with independent expected outputs."""
+"""Reproduce sixteen narrow resource examples with independent expected outputs."""
 import argparse
 import ctypes.util
 from datetime import datetime, timezone
@@ -159,6 +159,20 @@ def require_java(executable):
     if major < 17:
         raise SystemExit(f"{executable} requires JDK 17 or newer; found {output.strip() or 'an unknown version'}.")
 
+def require_node():
+    """WhatsABI 0.30.0 and its lockfile require Node.js >=20.19.0."""
+    try:
+        completed = subprocess.run(["node", "--version"], text=True, capture_output=True, check=True)
+    except FileNotFoundError as exc:
+        raise SystemExit("Node.js was not found. Install Node.js 20.19.0 or newer (CI uses 22) and retry.") from exc
+    except subprocess.CalledProcessError as exc:
+        raise SystemExit("Cannot query Node.js version. Install Node.js 20.19.0 or newer (CI uses 22) and retry.") from exc
+    output = completed.stdout + completed.stderr
+    match = re.fullmatch(r"v?(\d+)\.(\d+)\.(\d+)\s*", output.strip())
+    if match is None or tuple(map(int, match.groups())) < (20, 19, 0):
+        raise SystemExit(f"WhatsABI requires Node.js 20.19.0 or newer; found {output.strip() or 'an unknown version'}.")
+
+
 def rc4(key, data):
     """Independent RC4 used only to build the Malduck fixture."""
     state, j = list(range(256)), 0
@@ -313,12 +327,19 @@ def keystone_host():
     return platform.system() == "Linux" and platform.machine() == "x86_64"
 
 
+def unblob_host():
+    """Only this bounded example's Linux x86-64 host is exercised here."""
+    return platform.system() == "Linux" and platform.machine() == "x86_64"
+
+
 def required_packages():
-    packages = {"construct": "2.10.70", "scapy": "2.8.0", "yara-x": "1.21.0", "hermes-dec": "0.1.8", "malduck": "4.4.1", "boofuzz": "0.4.2", "esptool": "5.6.0", "z3-solver": "5.3.1.0"}
+    packages = {"construct": "2.10.70", "scapy": "2.8.0", "yara-x": "1.21.0", "hermes-dec": "0.1.8", "malduck": "4.4.1", "boofuzz": "0.4.2", "esptool": "5.6.0", "z3-solver": "5.3.1.0", "oletools": "0.60.2", "lief": "0.16.6"}
     if memprocfs_host():
         packages.update(MEMPROCFS_PACKAGES)
     if keystone_host():
         packages.update(KEYSTONE_PACKAGES)
+    if unblob_host():
+        packages["unblob"] = "26.6.4"
     return packages
 
 
@@ -530,6 +551,169 @@ def verify_z3():
     return {"target": hex(SERIAL_TARGET), "serials": [hex(v) for v in serials], "arithmetic_shift_serials": [hex(v) for v in naive]}
 
 
+def verify_oletools():
+    import oletools.rtfobj
+
+    payload = b"OLE-RTF-PROBE-PAYLOAD-1"
+    filename, src_path, tmp_path = b"probe.txt", b"C:\\work\\probe.txt", b"C:\\temp\\probe.txt"
+    pkg = (
+        struct.pack("<H", 2) + filename + b"\x00" + src_path + b"\x00"
+        + struct.pack("<HH", 0, 3)
+        + struct.pack("<I", len(tmp_path) + 1) + tmp_path + b"\x00"
+        + struct.pack("<I", len(payload)) + payload
+    )
+    cls = b"Package\x00"
+    ole1 = struct.pack("<III", 0x00000501, 2, len(cls)) + cls + struct.pack("<III", 0, 0, len(pkg)) + pkg
+    hex_bytes = ole1.hex().encode()
+
+    rtf = b"{\\rtf1\\ansi{\\object\\objemb{\\*\\objclass Package}{\\*\\objdata " + hex_bytes + b"}}}"
+    parser = oletools.rtfobj.RtfObjParser(rtf)
+    parser.parse()
+    assert len(parser.objects) == 1
+    obj = parser.objects[0]
+    assert obj.is_ole and obj.is_package and obj.class_name == b"Package"
+    assert obj.filename == "probe.txt" and obj.olepkgdata == payload
+
+    # Whitespace/newlines and dummy {\bin0} groups inside \objdata still decode to the same Package payload.
+    obf_rtf = b"{\\rtf1\\ansi{\\object\\objemb{\\*\\objdata " + hex_bytes[:16] + b"\r\n {\\bin0}" + hex_bytes[16:] + b"}}}"
+    obf = oletools.rtfobj.RtfObjParser(obf_rtf)
+    obf.parse()
+    assert len(obf.objects) == 1 and obf.objects[0].is_package and obf.objects[0].olepkgdata == payload
+
+    # Plain RTF without \object yields zero extracted objects.
+    plain = oletools.rtfobj.RtfObjParser(b"{\\rtf1\\ansi plain text}")
+    plain.parse()
+    assert len(plain.objects) == 0
+
+    # Non-OLE1 bytes inside \objdata are still returned as an object with is_ole=False and is_package=False.
+    raw_rtf = b"{\\rtf1\\ansi{\\object\\objemb{\\*\\objdata " + b"NOT_OLE1_DATA".hex().encode() + b"}}}"
+    raw = oletools.rtfobj.RtfObjParser(raw_rtf)
+    raw.parse()
+    assert len(raw.objects) == 1 and not raw.objects[0].is_ole and not raw.objects[0].is_package
+    assert raw.objects[0].olepkgdata is None and raw.objects[0].rawdata == b"NOT_OLE1_DATA"
+
+    return {
+        "rtf_sha256": hashlib.sha256(rtf).hexdigest(),
+        "payload_sha256": hashlib.sha256(payload).hexdigest(),
+        "filename": obj.filename,
+    }
+
+def verify_whatsabi():
+    root = SOURCE / "whatsabi"
+    installed_path = root / "node_modules" / "@shazow" / "whatsabi" / "package.json"
+    if not installed_path.is_file():
+        raise SystemExit(f'Missing WhatsABI install. From the repository root run `npm --prefix "{root}" ci --ignore-scripts`.')
+    installed = json.loads(installed_path.read_text())["version"]
+    expected = "0.30.0"
+    if installed != expected:
+        raise SystemExit(f"Expected @shazow/whatsabi@{expected}, found {installed}. Reinstall from {root / 'package-lock.json'}.")
+    completed = subprocess.run(
+        ["node", "probe.mjs"], cwd=root, text=True, capture_output=True, check=True,
+    )
+    report = json.loads(completed.stdout)
+    assert report["selectors"] == ["0xc2985578", "0x0423a132"], report["selectors"]
+    expected = ["0xc2985578", "0x0423a132"]
+    assert [(entry["type"], entry["selector"]) for entry in report["abi"]] == [("function", selector) for selector in expected]
+    assert all("name" not in entry and "inputs" not in entry for entry in report["abi"])
+    assert report["malformed"] == {"selectors": expected, "abi": []}
+    assert report["lone_push4"] == []
+    report["version"] = installed
+    return report
+
+def elf64_exec(entry=0x401000):
+    """One LOAD segment, no section headers. The entry sits on the same page as the file base."""
+    filesz = 64 + 56
+    header = struct.pack(
+        "<16sHHIQQQIHHHHHH",
+        b"\x7fELF" + bytes([2, 1, 1]) + b"\x00" * 9,
+        2, 62, 1, entry, 64, 0, 0,
+        64, 56, 1, 64, 0, 0,
+    )
+    vaddr = entry & ~0xFFF
+    program = struct.pack("<IIQQQQQQ", 1, 5, 0, vaddr, vaddr, filesz, filesz, 0x1000)
+    return header + program
+
+def verify_lief():
+    import lief
+
+    blob = elf64_exec()
+    binary = lief.parse(raw=blob)
+    assert binary is not None and type(binary).__name__ == "Binary"
+    assert binary.header.machine_type == lief.ELF.ARCH.X86_64
+    assert binary.header.file_type == lief.ELF.Header.FILE_TYPE.EXEC
+    assert binary.entrypoint == 0x401000 and len(binary.sections) == 0 and len(binary.segments) == 1
+    segment = binary.segments[0]
+    assert segment.type == lief.ELF.Segment.TYPE.LOAD
+    assert segment.virtual_address == 0x401000 and int(segment.flags) == 5  # PF_X | PF_R
+
+    assert lief.parse(raw=b"MZ" + blob[2:]) is None
+    # A short file still returns a binary. The missing fields are zero, not an error result.
+    short = lief.parse(raw=blob[:20])
+    assert short is not None and short.entrypoint == 0 and len(short.segments) == 0
+    return {"sha256": hashlib.sha256(blob).hexdigest(), "entry": hex(binary.entrypoint)}
+
+
+def verify_unblob(work):
+    import io
+    import zipfile
+    from pathlib import Path
+
+    from unblob.file_utils import File, InvalidInputFormat
+    from unblob.handlers.archive.zip import ZIPHandler
+
+    buffer = io.BytesIO()
+    with zipfile.ZipFile(buffer, "w") as archive:
+        entry = zipfile.ZipInfo("probe.txt", date_time=(2020, 1, 1, 0, 0, 0))
+        archive.writestr(entry, "UNBLOB-PROBE-1")
+    zip_bytes = buffer.getvalue()
+    blob = b"\x00" * 40 + zip_bytes + b"\xff" * 8
+    path = work / "padded.zip.bin"
+    path.write_bytes(blob)
+    handler = ZIPHandler()
+    with File.from_path(Path(path)) as blob_file:
+        chunk = handler.calculate_chunk(blob_file, 40)
+    assert chunk.start_offset == 40
+    assert blob[chunk.start_offset:chunk.end_offset] == zip_bytes
+
+    empty = work / "no-eocd.bin"
+    empty.write_bytes(b"\x00" * 64)
+    try:
+        with File.from_path(Path(empty)) as blob_file:
+            handler.calculate_chunk(blob_file, 0)
+    except InvalidInputFormat:
+        pass
+    else:
+        raise AssertionError("bytes without an EOCD were accepted")
+
+    # EOCD's offset_of_cd is relative to the real start. Starting earlier rejects the same file.
+    try:
+        with File.from_path(Path(path)) as blob_file:
+            handler.calculate_chunk(blob_file, 0)
+    except InvalidInputFormat:
+        pass
+    else:
+        raise AssertionError("a ZIP was accepted from an incorrect archive-relative origin")
+    # Carving finds bounds, not ZIP validity: calculate_chunk does not validate local-header magic.
+    corrupt = bytearray(blob)
+    corrupt[40:44] = b"AAAA"
+    corrupt_path = work / "corrupt-local-header.bin"
+    corrupt_path.write_bytes(corrupt)
+    with File.from_path(corrupt_path) as blob_file:
+        corrupt_chunk = handler.calculate_chunk(blob_file, 40)
+    assert (corrupt_chunk.start_offset, corrupt_chunk.end_offset) == (40, chunk.end_offset)
+    assert bytes(corrupt[40:corrupt_chunk.end_offset]) != zip_bytes
+    try:
+        with zipfile.ZipFile(io.BytesIO(corrupt[40:corrupt_chunk.end_offset])) as archive:
+            archive.read("probe.txt")
+    except zipfile.BadZipFile:
+        pass
+    else:
+        raise AssertionError("stdlib ZIP reader accepted corrupt local-header magic")
+    return {"zip_sha256": hashlib.sha256(zip_bytes).hexdigest(), "start": 40, "end": chunk.end_offset,
+            "corrupt_local_header_sha256": hashlib.sha256(corrupt[40:corrupt_chunk.end_offset]).hexdigest(),
+            "corrupt_local_header_carved": True, "corrupt_local_header_read_rejected": True}
+
+
 def verify(work, jar, cfr_jar=None):
     for package, expected in required_packages().items():
         try:
@@ -543,10 +727,7 @@ def verify(work, jar, cfr_jar=None):
 
     require_java("javac")
     require_java("java")
-    try:
-        run("node", "--version")
-    except (FileNotFoundError, subprocess.CalledProcessError) as exc:
-        raise SystemExit("Node.js is required for the Hermes fixture; install Node.js 22 LTS and retry.") from exc
+    require_node()
 
     from construct import Byte, Bytes, Const, ConstructError, Int16ul, Struct, Terminated
     from scapy.all import Ether, IP, Raw, UDP, rdpcap, wrpcap
@@ -617,6 +798,14 @@ def verify(work, jar, cfr_jar=None):
     boofuzz_summary = verify_boofuzz(work)
     esp_digest = verify_esptool(work)
     z3_summary = verify_z3()
+    oletools_summary = verify_oletools()
+    whatsabi_summary = verify_whatsabi()
+    lief_summary = verify_lief()
+    unblob_summary = None
+    unblob_result = {"name": "unblob", "version": "26.6.4", "result": "skipped", "scope": "This check runs on Linux x86-64 only"}
+    if unblob_host():
+        unblob_summary = verify_unblob(work)
+        unblob_result.update(result="passed", scope="ZIPHandler on a stdlib ZIP after 40 bytes of padding: exact chunk bounds; missing EOCD and incorrect archive-relative origin raise InvalidInputFormat; a corrupt local-header magic still carves but stdlib ZipFile.read rejects it; no extraction or full scanner")
     keystone_result = {"name": "Keystone", "version": "0.9.2", "result": "skipped", "scope": "This check runs on Linux x86-64 only"}
     if keystone_host():
         verify_keystone()
@@ -643,8 +832,12 @@ def verify(work, jar, cfr_jar=None):
             keystone_result,
             {"name": "esptool", "version": "5.6.0", "result": "passed", "scope": "Offline image-info on a synthetic ESP32 image: header, segments, checksum and SHA-256; chip ID 9 is auto-detected as ESP32-S3; checksum/hash mismatches exit 0, a truncated segment exits 2, and --chip overrides the header chip ID without a warning while the checksum and hash stay valid"},
             {"name": "Z3", "version": "5.3.1.0", "result": "passed", "scope": "Synthetic 16-bit serial check: blocking-clause enumeration finds exactly the three serials a brute-force search finds; an arithmetic >> in place of LShR finds only the one with the top bit clear; model_completion adds a default value to the model"},
+            {"name": "oletools", "version": "0.60.2", "result": "passed", "scope": "Synthetic RTF with an embedded OLE1 Package: RtfObjParser recovers filename and payload across clean and obfuscated (whitespace + \\bin0) hex; plain RTF yields 0 objects; non-OLE1 \\objdata still yields an object with is_ole=False and is_package=False"},
+            {"name": "WhatsABI", "version": whatsabi_summary["version"], "result": "passed", "scope": "Hand-built valid EVM dispatcher: expected keccak256 selector prefixes and two function ABI entries without names/types; malformed targets still yield selectors but no ABI; a PUSH4 with no JUMPI is ignored; no provider or signature lookup"},
+            {"name": "LIEF", "version": "0.16.6", "result": "passed", "scope": "Hand-built ELF64 EXEC with one LOAD segment and no section headers; wrong magic returns None; a 20-byte prefix still returns a binary with entry 0 and no segments"},
+            unblob_result,
         ],
-        "inputs": [{"path": name, "sha256": sha256(SOURCE / name)} for name in ("BranchDemo.java", "Probe.java", "Shapes.java", "SealedProbe.java", "hbc_fixture.js", "malduck_modules/duckcfg/__init__.py", "malduck_modules/duckcfg/duckcfg.yar", "memprocfs_probe.py", "verify.py", "requirements.txt")],
+        "inputs": [{"path": name, "sha256": sha256(SOURCE / name)} for name in ("BranchDemo.java", "Probe.java", "Shapes.java", "SealedProbe.java", "hbc_fixture.js", "malduck_modules/duckcfg/__init__.py", "malduck_modules/duckcfg/duckcfg.yar", "memprocfs_probe.py", "whatsabi/probe.mjs", "whatsabi/package.json", "whatsabi/package-lock.json", "verify.py", "requirements.txt")],
         "golden_hex": GOLDEN.hex(),
         "vineflower_artifact": {"url": JAR_URL, "sha256": JAR_SHA256},
         "cfr": cfr_summary,
@@ -658,6 +851,10 @@ def verify(work, jar, cfr_jar=None):
         "keystone": {"base": hex(ASM_BASE), "x64": {"source": X64_SOURCE, "bytes": X64_BYTES},
                      "arm64": {"source": A64_SOURCE, "bytes": A64_BYTES, "backward_branch_at_0x2000": A64_BACKWARD_BRANCH}},
         "z3": z3_summary,
+        "oletools": oletools_summary,
+        "whatsabi": whatsabi_summary,
+        "lief": lief_summary,
+        "unblob": unblob_summary,
         "esptool": {"image_sha256": esp_digest, "entry": hex(ESP_ENTRY), "checksum": hex(ESP_CHECKSUM), "validation_hash": ESP_DIGEST,
                     "corrupt_checksum": hex(ESP_CORRUPT_CHECKSUM), "corrupt_validation_hash": ESP_CORRUPT_DIGEST},
     }

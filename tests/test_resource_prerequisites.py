@@ -21,9 +21,9 @@ spec.loader.exec_module(verifier)
 
 
 # Independent of the verifier: (sys_platform, platform_machine) -> packages pip should install beyond the
-# always-required pins. MemProcFS and Keystone are exercised only on Linux x86-64.
+# always-required pins. MemProcFS, Keystone, and unblob are exercised only on Linux x86-64.
 HOST_MATRIX = {
-    ("linux", "x86_64"): {"memprocfs", "leechcorepyc", "keystone-engine", "capstone"},
+    ("linux", "x86_64"): {"memprocfs", "leechcorepyc", "keystone-engine", "capstone", "unblob"},
     ("linux", "aarch64"): set(),
     ("darwin", "arm64"): set(),
     ("darwin", "x86_64"): set(),
@@ -98,16 +98,18 @@ class Prerequisites(unittest.TestCase):
         with patch.dict(verifier.os.environ, clear=True):
             self.assertEqual(verifier.memprocfs_env(Path("/wheel/leechcorepyc"))["LD_LIBRARY_PATH"], "/wheel/leechcorepyc")
 
-    def test_memprocfs_pins_are_required_only_on_its_host(self):
+    def test_platform_pins_are_required_only_on_their_host(self):
         installed = {name: pinned for name, pinned, _ in requirements()}
-        for host, expected in [(("Darwin", "arm64"), "javac"), (("Linux", "x86_64"), "Missing Python dependency: memprocfs")]:
-            def version(name):
-                if name == "memprocfs":
-                    raise PackageNotFoundError(name)
-                return installed[name]
-            with self.subTest(host=host), patch.object(verifier.platform, "system", return_value=host[0]), patch.object(verifier.platform, "machine", return_value=host[1]), patch.object(verifier, "version", side_effect=version), patch.object(verifier, "require_java", side_effect=SystemExit("javac")):
-                with self.assertRaisesRegex(SystemExit, expected):
-                    verifier.verify(Path("unused"), None)
+        for missing in ("memprocfs", "unblob"):
+            for host in (("Darwin", "arm64"), ("Linux", "x86_64")):
+                expected = "javac" if host[0] == "Darwin" else f"Missing Python dependency: {missing}"
+                def version(name):
+                    if name == missing:
+                        raise PackageNotFoundError(name)
+                    return installed[name]
+                with self.subTest(missing=missing, host=host), patch.object(verifier.platform, "system", return_value=host[0]), patch.object(verifier.platform, "machine", return_value=host[1]), patch.object(verifier, "version", side_effect=version), patch.object(verifier, "require_java", side_effect=SystemExit("javac")):
+                    with self.assertRaisesRegex(SystemExit, expected):
+                        verifier.verify(Path("unused"), None)
 
     def test_missing_libusb_is_actionable(self):
         with patch.object(verifier.ctypes.util, "find_library", return_value=None), self.assertRaisesRegex(SystemExit, "libusb-1.0"):
@@ -133,6 +135,21 @@ class Prerequisites(unittest.TestCase):
             with self.subTest(failure=type(failure).__name__), patch.object(verifier.subprocess, "run", side_effect=failure):
                 with self.assertRaisesRegex(SystemExit, "Install JDK 17"):
                     verifier.require_java("java")
+
+    def test_node_minimum_version_boundary(self):
+        for output, accepted in [("v20.18.9", False), ("v20.19.0", True), ("v22.0.0", True), ("unknown", False), ("v20.19.0-rc.1", False)]:
+            with self.subTest(output=output), patch.object(verifier.subprocess, "run", return_value=subprocess.CompletedProcess([], 0, output + "\n", "")):
+                if accepted:
+                    verifier.require_node()
+                else:
+                    with self.assertRaisesRegex(SystemExit, "requires Node.js 20.19.0"):
+                        verifier.require_node()
+
+    def test_missing_or_broken_node_has_no_raw_exception(self):
+        for failure in [FileNotFoundError(), subprocess.CalledProcessError(1, ["node", "--version"])]:
+            with self.subTest(failure=type(failure).__name__), patch.object(verifier.subprocess, "run", side_effect=failure):
+                with self.assertRaisesRegex(SystemExit, "Install Node.js 20.19.0"):
+                    verifier.require_node()
 
     def test_windows_hermes_compiler_keeps_required_runtime_dlls(self):
         archive = io.BytesIO()
