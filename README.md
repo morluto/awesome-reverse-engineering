@@ -220,6 +220,7 @@ Run samples only in isolated, disposable environments, and follow your organizat
 - [Redress](https://github.com/goretk/redress) - Recovers compiler metadata, packages, types, and symbols from stripped Go executables; target Go-version compatibility depends on the selected release and GoRE parser.
 - [reFlutter](https://github.com/Impact-I/reFlutter) - Flutter mobile-analysis framework that instruments matching engine builds and produces method or type information; Android/iOS architecture and engine-version support varies.
 - [WhatsABI](https://github.com/shazow/whatsabi) - TypeScript library for inferring Ethereum ABI entries and resolving proxy metadata from bytecode; selector candidates can be recovered even when jump targets are malformed, and inferred signatures and types are not original-source recovery.
+- [xdis](https://github.com/rocky/python-xdis) - Cross-version Python bytecode disassembler for inspecting .pyc files without matching the host interpreter; GPL, and an unknown magic number is rejected.
 
 ## Web and protocols
 

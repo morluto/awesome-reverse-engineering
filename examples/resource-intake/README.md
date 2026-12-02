@@ -129,3 +129,14 @@ python3 examples/resource-intake/pylingual/run.py --pylingual pylingual/.venv/bi
 The runner records the resolved compiler versions, disables the optional shared Redis translation cache, and saves per-target stdout/stderr logs for model-download or decompilation failures. PyLingual itself needs Python 3.12 or newer. Hosts using a SOCKS proxy may also need the optional `socksio` transport in the PyLingual environment; this is a transport requirement, not a model or decompiler result. On all three target versions, `classify`, `checksum`, `squares`, and `label` behave like the original. `parse_port` (a `try`/`except` followed by a chained comparison) fails on every version, and PyLingual flags it in both its report and the output file: on 3.11 it does not compile (`Compilation Error`), so the decompiled file as a whole cannot be imported; on 3.12 and 3.13 the file imports, but `parse_port` returns `-2` for `"8080"` instead of `8080` (`Different control flow`). The same results were produced at commit `509ea92` on 2026-10-19, and repeated runs produced identical output.
 
 See the [candidate review](../../docs/priority-candidates.md) for primary sources, documented requirements, and the eighteen entries without execution verification.
+
+## Separate check: xdis
+
+This check is not part of `verify.py`. It needs CPython 3.11, because the fixture is a `.pyc` written by the host interpreter. From the repository root:
+
+```bash
+python3.11 -m pip install xdis==6.3.0
+python3.11 examples/resource-intake/xdis_probe.py
+```
+
+The probe compiles one function, `probe(n)` returning `n + 7`, and checks that xdis 6.3.0 reports that constant. An unknown magic number is rejected. This is one code object, not other Python versions.
