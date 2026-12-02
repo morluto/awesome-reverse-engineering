@@ -93,7 +93,7 @@ Find a tool by the work you need to do. Each entry describes its purpose; commer
 - [LIEF](https://github.com/lief-project/LIEF) - Parses and modifies executable formats such as PE, ELF, and Mach-O from code; the 0.16.6 bounded example shows that a truncated ELF can return a partial binary object.
 - [Malcat](https://malcat.fr/) - Hex editor and disassembler for triaging unknown files, with 50+ format parsers, embedded-file extraction, YARA scanning, and Python scripting. **Commercial**, with a free Lite edition for non-professional use.
 - [PE-bear](https://github.com/hasherezade/pe-bear) - Graphical PE viewer and editor for a quick first look at headers, sections, imports, and resources, including malformed files.
-- [pefile](https://github.com/erocarrera/pefile) - Python library for reading and editing PE headers, sections, imports, and resources, including malformed files; a truncated image raises PEFormatError instead of returning a partial object.
+- [pefile](https://github.com/erocarrera/pefile) - Python library for reading and editing PE headers, sections, imports, and resources, including malformed files; the bounded 2024.8.26 example checks one hand-built PE32 image and rejects its 40-byte prefix with PEFormatError.
 - [pestudio](https://www.winitor.com/) - Flags suspicious imports, strings, resources, and other indicators in Windows executables for initial assessment. **Commercial**, with a free basic edition for private use.
 
 ## Native analysis
