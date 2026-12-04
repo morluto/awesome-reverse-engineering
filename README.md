@@ -391,6 +391,7 @@ The [2026-10-25 catalog source review](docs/catalog-expansion-review.md) records
 - [Awesome Reverse-Engineered](https://github.com/alexgaoth/awesome-reverse-engineered) - Searchable, automatically collected index of open-source implementations, unofficial clients, device integrations, and protocol or file-format projects, with an agent skill and MCP server; nightly GitHub metadata checks track repository health, while relevance and technical claims require independent review.
 - [Awesome Reversing by Reversing.ID](https://github.com/ReversingID/Awesome-Reversing) - Separate catalogs for software, hardware, formats, and databases.
 - [Awesome Web Reversing](https://github.com/TheQmaks/awesome-web-reversing) - Web investigation workflows and a machine-readable tool catalog.
+- [Reversed with AI](https://reversedwithai.com/) - Directory of projects where people used AI models to reverse engineer games, firmware, file formats, and devices, listing the target, model, and tools for each; results are as reported by each project and not independently reproduced.
 
 ## Contributing and maintenance
 
