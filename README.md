@@ -342,6 +342,7 @@ Run samples only in isolated, disposable environments, and follow your organizat
 
 Agent integrations expose existing analysis tools or coordinate an investigation. Check the upstream documentation for required software and supported clients; confirm conclusions against the underlying code and runtime evidence.
 
+- [Agent Primitives (ap)](https://github.com/xgbtxy/ap) - Zero-dependency Rust CLI and 37-tool local stdio MCP server for static triage of PE, ELF, Java, .NET, `.asar` archives, JavaScript bundles (routes, JWT, IPC graphs), and Solidity/Vyper smart contracts alongside Tree-sitter AST slicing; static triage complements rather than replaces dynamic debugging or full decompilation, MIT.
 - [Binary Ninja MCP Server](https://docs.binary.ninja/guide/mcp.html) - Built-in Binary Ninja server that exposes functions, symbols, strings, disassembly, IL, and decompiled code to MCP clients; the headless variant requires a Commercial or Ultimate license.
 - [Chrome DevTools MCP](https://github.com/ChromeDevTools/chrome-devtools-mcp) - Official MCP server for inspecting Chrome network activity, runtime state, console output, and performance traces; requires Node.js LTS and Chrome.
 - [Dex Explore by Exmergo](https://github.com/exmergo/dex/tree/main/skills/explore) - Read-only database-exploration skill that profiles columns, infers candidate keys and row grain, and probes candidate joins; PII flags are heuristic, and execution requires uv and Python 3.11+.
