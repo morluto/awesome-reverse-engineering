@@ -112,6 +112,7 @@ Find a tool by the work you need to do. Each entry describes its purpose; commer
 - [Rizin](https://github.com/rizinorg/rizin) - Reverse-engineering framework with command-line analysis and reusable libraries.
 - [Rubber Room](https://binarybacktrace.com/tools/rubber_room) - Browser PE workbench with x86-64 disassembly, partial Win32 API emulation and experimental C-like pseudocode that may omit program logic; alpha.
 - [Windissect](https://github.com/razecrs/windissect) - Windows/Linux x64 PE/PDB analyzer and C/C++/Rust interface generator with evidence tied to a specific binary build, candidate output and build diffs; typed recovery needs a matching PDB, and runtime probing is Windows-only.
+- [XRef](https://github.com/alex09x/xref) - Command-line cross-references, call graphs and pseudo-C for ELF, Mach-O and PE binaries (x86-64, arm64, i386) and .NET assemblies, with JSON and MCP output for agents; prebuilt for Linux x86-64 and macOS arm64, and live process inspection is Linux x86-64 only.
 
 ## Debuggers
 
