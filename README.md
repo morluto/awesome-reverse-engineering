@@ -278,7 +278,7 @@ Run samples only in isolated, disposable environments, and follow your organizat
 - [CyberChef](https://github.com/gchq/CyberChef) - Browser-based workbench for decoding, decompressing, and transforming data with exportable recipes.
 - [Hex Fiend](https://github.com/HexFiend/HexFiend) - macOS hex editor for inspecting and editing large binary files, with binary templates and an embeddable framework.
 - [Hex Harbinger](https://binarybacktrace.com/tools/hex_harbinger) - Browser hex editor that overlays structure templates for PE, ELF, Mach-O and ZIP files and highlights the parsed fields; alpha.
-- [Hex Viewer for VS Code](https://github.com/theluckystrike/hex-viewer-vscode) - VS Code 1.90+ binary viewer and editor with paged local-file reads, wildcard byte search, a data inspector and C/Python copy formats; remote files default to a 256 MiB cap, editing is overwrite-only, and structure templates are unavailable.
+- [Hex Viewer for VS Code](https://marketplace.visualstudio.com/items?itemName=zovo.zovo-hex-viewer) - Binary viewer and editor with paged file reads, wildcard byte search, a data inspector, and byte insertion and deletion; remote files default to a 256 MiB cap, and custom C and Kaitai Struct templates require the paid Pro tier.
 - [ImHex](https://github.com/WerWolv/ImHex) - Hex editor with a pattern language for describing and exploring binary structures.
 - [Kaitai Struct](https://kaitai.io/) - Describes binary formats declaratively and generates parsers in multiple languages.
 - [pyelftools](https://github.com/eliben/pyelftools) - Python library for parsing ELF, DWARF, and related structures from code; the 0.33 bounded example checks that a 20-byte prefix of one hand-built ELF64 raises ELFError.
