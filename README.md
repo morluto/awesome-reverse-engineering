@@ -59,6 +59,7 @@ Find a tool by the work you need to do. Each entry describes its purpose; commer
 ![An open technical manual with circuit diagrams and an orange bookmark](.github/section-art/learning.png)
 
 - [Azeria Labs](https://azeria-labs.com/writing-arm-assembly-part-1/) - ARM assembly tutorials with exercises for learning registers, memory, and calling conventions.
+- [ByteToFlag](https://bytetoflag.com/) - Free beginner course on reading file signatures and comparing bytes in a browser, with later exercises using HxD, Detect It Easy and Ghidra in a Windows lab.
 - [Compiler Explorer](https://godbolt.org/) - Compiles code in the browser with many compilers and shows the generated assembly, for seeing how source constructs and optimization levels translate to machine code.
 - [Corkami](https://github.com/corkami/pics) - Visual references and posters explaining binary formats and file structures, including executable-format layouts.
 - [Corkami PoCs](https://github.com/corkami/pocs) - Minimal and unusual executable and document samples for studying file-format edge cases and parser behavior.
