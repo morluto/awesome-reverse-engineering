@@ -282,6 +282,7 @@ Run samples only in isolated, disposable environments, and follow your organizat
 - [ImHex](https://github.com/WerWolv/ImHex) - Hex editor with a pattern language for describing and exploring binary structures.
 - [Kaitai Struct](https://kaitai.io/) - Describes binary formats declaratively and generates parsers in multiple languages.
 - [pyelftools](https://github.com/eliben/pyelftools) - Python library for parsing ELF, DWARF, and related structures from code; the 0.33 bounded example checks that a 20-byte prefix of one hand-built ELF64 raises ELFError.
+- [Reclay](https://github.com/nazeeh111/Reclay) - Infers lengths, padding, checksums and marked-span pointers from related example files of a binary format and exports a standalone Python editor; the learned model describes the observed file family and is not a complete specification.
 - [Resource Cracker](https://www.pelock.com/products/resource-cracker) - Free Windows resource viewer and editor for PE32/PE32+, NE16, MUI and RC/RES files, with visual editors and batch commands; requires .NET Framework 4.8, and editing .NET modules is limited to Win32 resources.
 - [Struct Smith](https://binarybacktrace.com/tools/struct_smith) - Browser editor for Spec binary-format schemas, with a live parse tree, byte highlighting and diagnostics; alpha, with a 64 MiB input limit.
 
