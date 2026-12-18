@@ -324,8 +324,6 @@ Run samples only in isolated, disposable environments, and follow your organizat
 - [angr](https://github.com/angr/angr) - Python framework for symbolic execution and program analysis; [angr-management](https://github.com/angr/angr-management) is its official GUI front end, not a separate analysis engine.
 - [BINSEC](https://github.com/binsec/binsec) - Binary-analysis platform combining symbolic execution, abstract interpretation, and SMT solving; source builds require OCaml and compatible solver/backend dependencies.
 - [Capsulith](https://github.com/nazeeh111/Capsulith) - Packages selected ARM64 functions from little-endian Mach-O dylibs with their calling contracts and runs the original instructions through Unicorn.js in Node or a browser, including saved and restored initialized state.
-
-- 
 - [flare-emu](https://github.com/mandiant/flare-emu) - Archived Unicorn-based emulation helper for IDA Pro, Rizin, and radare2 scripting; analysis-host APIs and Python bindings must match the archived source.
 - [KLEE](https://github.com/klee/klee) - LLVM-bitcode symbolic-execution engine for generating test inputs and finding assertion violations; requires a compatible compiler/runtime setup and does not imply proof from an incomplete run.
 - [Miasm](https://github.com/cea-sec/miasm) - Python reverse-engineering framework with an intermediate representation, emulation, symbolic execution, and assemblers and disassemblers for several architectures.
