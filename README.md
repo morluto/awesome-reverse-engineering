@@ -394,7 +394,7 @@ The [2026-10-25 catalog source review](docs/catalog-expansion-review.md) records
 - [Awesome Reverse Engineering and Malware Analysis](https://github.com/ZX41R/awesome-reverse-engineering-and-malware-analysis) - Topic pages spanning reversing, malware analysis, and related research.
 - [Awesome Reverse-Engineered](https://github.com/alexgaoth/awesome-reverse-engineered) - Searchable, automatically collected index of open-source implementations, unofficial clients, device integrations, and protocol or file-format projects, with an agent skill and MCP server; nightly GitHub metadata checks track repository health, while relevance and technical claims require independent review.
 - [Awesome Reversing by Reversing.ID](https://github.com/ReversingID/Awesome-Reversing) - Separate catalogs for software, hardware, formats, and databases.
-- [Awesome Security Agent Harnesses](https://github.com/Ed-Marcavage/awesome-security-agent-harnesses) - Open-source security agent harnesses, with an Agent Tooling and Integrations section covering MCP servers and plugins that connect agents to IDA Pro, Ghidra, and Binary Ninja.
+- [Awesome Security Agent Harnesses](https://github.com/Ed-Marcavage/awesome-security-agent-harnesses) - Curated CC0 catalog of security agent harnesses, sandboxes, cyber ranges, benchmarks, and readings, with an Agent Tooling and Integrations section covering open-source MCP servers and plugins for IDA Pro, Ghidra, Binary Ninja, and standalone binary analysis; listed tools and benchmarks retain their own licenses and access terms.
 - [Awesome Web Reversing](https://github.com/TheQmaks/awesome-web-reversing) - Web investigation workflows and a machine-readable tool catalog.
 
 ## Contributing and maintenance
