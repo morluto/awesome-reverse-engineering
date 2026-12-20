@@ -1,0 +1,40 @@
+name: Reproduce libplist example
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'examples/resource-intake/libplist_probe.py'
+      - '.github/workflows/libplist-example.yml'
+  pull_request:
+    paths:
+      - 'examples/resource-intake/libplist_probe.py'
+      - '.github/workflows/libplist-example.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  libplist:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.11'
+      - name: Build pinned libplist
+        run: |
+          curl -fsSL -o /tmp/libplist-2.8.1.tar.bz2 https://github.com/libimobiledevice/libplist/releases/download/2.8.1/libplist-2.8.1.tar.bz2
+          echo '2a1792e5820e1657c173735fde75baeebd6dd967d2ac47be1e3891ddc64ebefa  /tmp/libplist-2.8.1.tar.bz2' | sha256sum -c
+          tar -xjf /tmp/libplist-2.8.1.tar.bz2 -C /tmp
+          cd /tmp/libplist-2.8.1
+          ./configure --prefix=/tmp/libplist --without-cython
+          make -j2
+          make install
+          echo "PLISTUTIL=/tmp/libplist/bin/plistutil" >> "$GITHUB_ENV"
+      - name: Reproduce the bounded example
+        run: python examples/resource-intake/libplist_probe.py
