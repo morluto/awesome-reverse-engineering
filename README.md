@@ -276,6 +276,7 @@ Run samples only in isolated, disposable environments, and follow your organizat
 ![A structured file separated into data layers](.github/section-art/file-formats.png)
 
 - [010 Editor](https://www.sweetscape.com/010editor/) - Hex editor with binary templates for inspecting structured files. **Commercial**.
+- [bincopy](https://github.com/eerimoq/bincopy) - Converts Intel HEX, Motorola S-Record, and related sparse firmware images offline; the 20.1.1 check round-trips two separated address ranges and rejects a bad Intel HEX checksum.
 - [Construct](https://github.com/construct/construct) - Declarative Python library for parsing and building binary formats with composable schemas and validation.
 - [CyberChef](https://github.com/gchq/CyberChef) - Browser-based workbench for decoding, decompressing, and transforming data with exportable recipes.
 - [Hex Fiend](https://github.com/HexFiend/HexFiend) - macOS hex editor for inspecting and editing large binary files, with binary templates and an embeddable framework.
