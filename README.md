@@ -201,8 +201,8 @@ Run samples only in isolated, disposable environments, and follow your organizat
 - [class-dump](https://github.com/nygard/class-dump) - Generates Objective-C headers from Mach-O binaries; unmaintained since 2019 and without Swift support, so `ipsw class-dump` is a maintained alternative.
 - [Hopper](https://www.hopperapp.com/) - macOS disassembler and decompiler with Objective-C and Swift support, LLDB and GDB debugging, and scripting. **Commercial**, with a free demo.
 - [ipsw](https://github.com/blacktop/ipsw) - Command-line toolkit for downloading and examining iOS and macOS firmware, dyld shared caches, kernelcaches, and Mach-O binaries.
+- [libplist](https://github.com/libimobiledevice/libplist) - Inspects and converts Apple property lists offline; LGPL-2.1-or-later, source builds require a C and autotools toolchain, and the 2.8.1 `plistutil` check round-trips a binary plist through XML, including a byte value.
 - [LLDB scripts by Derek Selander](https://github.com/DerekSelander/LLDB) - LLDB commands, aliases, and Python helpers for Apple-platform investigations; individual scripts have architecture and debugger-version limits.
-- [libplist](https://github.com/libimobiledevice/libplist) - Inspects and converts Apple property lists offline; the 2.8.1 `plistutil` check round-trips a binary plist through XML, including a byte value. LGPL-2.1-or-later.
 - [objection](https://github.com/sensepost/objection) - Frida-based toolkit for exploring iOS and Android apps at runtime, including class inspection, method hooking, and certificate-pinning bypass.
 - [pymobiledevice3](https://github.com/doronz88/pymobiledevice3) - CLI and Python API for iOS device services, including logs, crash reports, packet capture, and developer tooling with version-dependent tunnel requirements.
 

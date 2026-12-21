@@ -46,10 +46,8 @@ def main():
         source.write_bytes(binary)
         run_plistutil(plistutil, source, xml_path, "xml")
         xml = xml_path.read_bytes()
-        if b"<plist" not in xml or b"trace-bytes" not in xml:
-            # binary data is base64 in XML; the key and string still have to appear
-            if b"<plist" not in xml or b"trace" not in xml:
-                raise SystemExit("XML output is missing the plist root or the trace string")
+        if b"<plist" not in xml or b"trace" not in xml:
+            raise SystemExit("XML output is missing the plist root or the trace string")
         parsed_xml = plistlib.loads(xml)
         if parsed_xml != FIXTURE:
             raise SystemExit("XML conversion changed a nested value or the byte payload")
