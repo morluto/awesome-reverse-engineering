@@ -1,0 +1,39 @@
+name: Reproduce ExifTool example
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'examples/resource-intake/exiftool_probe.py'
+      - '.github/workflows/exiftool-example.yml'
+  pull_request:
+    paths:
+      - 'examples/resource-intake/exiftool_probe.py'
+      - '.github/workflows/exiftool-example.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  exiftool:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.11'
+      - name: Install pinned ExifTool
+        run: |
+          curl -fsSL -o /tmp/exiftool-13.68.tar.gz https://github.com/exiftool/exiftool/archive/refs/tags/13.68.tar.gz
+          echo 'd258d058c14feaefbffcc6a1776c45cadd1d29ee3fa6ff5533f558ca8c8a9523  /tmp/exiftool-13.68.tar.gz' | sha256sum -c
+          tar -xzf /tmp/exiftool-13.68.tar.gz -C /tmp
+          mkdir -p /tmp/exiftool-bin
+          printf '%s\n' '#!/bin/sh' 'exec perl /tmp/exiftool-13.68/exiftool "$@"' > /tmp/exiftool-bin/exiftool
+          chmod +x /tmp/exiftool-bin/exiftool
+          echo "/tmp/exiftool-bin" >> "$GITHUB_PATH"
+      - name: Reproduce the bounded example
+        run: python examples/resource-intake/exiftool_probe.py
