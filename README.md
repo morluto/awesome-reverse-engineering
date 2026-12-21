@@ -278,7 +278,7 @@ Run samples only in isolated, disposable environments, and follow your organizat
 - [010 Editor](https://www.sweetscape.com/010editor/) - Hex editor with binary templates for inspecting structured files. **Commercial**.
 - [Construct](https://github.com/construct/construct) - Declarative Python library for parsing and building binary formats with composable schemas and validation.
 - [CyberChef](https://github.com/gchq/CyberChef) - Browser-based workbench for decoding, decompressing, and transforming data with exportable recipes.
-- [ExifTool](https://github.com/exiftool/exiftool) - Reads named metadata fields from media files with structured CLI output; the 13.68 check is read-only and limited to two hand-built PNGs.
+- [ExifTool](https://github.com/exiftool/exiftool) - Reads and writes named metadata fields across media, document, archive, and binary file formats with structured CLI output; requires Perl (with standalone Windows builds available), and the 13.68 check is read-only across two hand-built PNGs.
 - [Hex Fiend](https://github.com/HexFiend/HexFiend) - macOS hex editor for inspecting and editing large binary files, with binary templates and an embeddable framework.
 - [Hex Harbinger](https://binarybacktrace.com/tools/hex_harbinger) - Browser hex editor that overlays structure templates for PE, ELF, Mach-O and ZIP files and highlights the parsed fields; alpha.
 - [Hex Viewer for VS Code](https://marketplace.visualstudio.com/items?itemName=zovo.zovo-hex-viewer) - Binary viewer and editor with paged file reads, wildcard byte search, a data inspector, and byte insertion and deletion; remote files default to a 256 MiB cap, and custom C and Kaitai Struct templates require the paid Pro tier.
