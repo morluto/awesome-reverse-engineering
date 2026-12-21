@@ -105,6 +105,7 @@ Find a tool by the work you need to do. Each entry describes its purpose; commer
 - [Decompiler Explorer](https://dogbolt.org/) - Web service that runs an uploaded binary through several decompilers and shows their output side by side.
 - [Fission](https://github.com/fission-systems/Fission) - Command-line decompiler for ELF, PE, and Mach-O with a versioned JSON output contract for agents and scripts, and a `verify` command that checks a decompiled function against its machine code in an emulator; lifts with Sleigh specifications without running Ghidra, is tested on x86, x86-64, and ARM32, and treats other architectures as best-effort.
 - [Ghidra](https://github.com/NationalSecurityAgency/ghidra) - Disassembly, decompilation, scripting, and headless analysis for native binaries.
+- [iaito](https://github.com/radareorg/iaito) - Qt graphical interface for radare2 with disassembly, graph, hex and debugger views.
 - [IDA](https://hex-rays.com/ida-pro) - Interactive disassembler and decompiler with processor modules and a plugin ecosystem. **Commercial**, with a free edition.
 - [radare2](https://github.com/radareorg/radare2) - Command-line toolkit for disassembly, binary inspection, debugging, and scripting.
 - [REDasm](https://github.com/redasm-dev/redasm) - Native disassembler and analysis GUI with legacy-format support; Windows and Linux are the primary tested hosts, while other platform builds have lower support tiers.
