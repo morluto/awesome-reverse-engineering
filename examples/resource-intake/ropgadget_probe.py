@@ -10,7 +10,7 @@ GADGET = bytes.fromhex("5fc3")  # pop rdi; ret
 NEGATIVE = bytes.fromhex("5f90c3")  # pop rdi; nop; ret
 
 
-def run_ropgadget(binary, extra=None):
+def run_ropgadget(binary, only="pop|ret"):
     command = [
         os.environ.get("ROPGADGET", "ROPgadget"),
         "--binary",
@@ -19,11 +19,9 @@ def run_ropgadget(binary, extra=None):
         "x86",
         "--rawMode",
         "64",
-        "--only",
-        "pop|ret",
     ]
-    if extra:
-        command.extend(extra)
+    if only:
+        command.extend(["--only", only])
     return subprocess.run(command, capture_output=True, text=True)
 
 
@@ -52,15 +50,22 @@ def main():
         if missed.returncode != 0:
             raise SystemExit(missed.stderr.strip() or missed.stdout.strip())
         if "pop rdi ; ret" in missed.stdout:
-            raise SystemExit("nop between pop and ret was reported as a gadget")
+            raise SystemExit("nop between pop and ret was reported as pop rdi ; ret")
+
+        # The filter hides the nop variant; an unfiltered search still reports it.
+        unfiltered = run_ropgadget(negative, only=None)
+        if unfiltered.returncode != 0:
+            raise SystemExit(unfiltered.stderr.strip() or unfiltered.stdout.strip())
+        if "pop rdi ; nop ; ret" not in unfiltered.stdout:
+            raise SystemExit(f"missing pop rdi ; nop ; ret in:\n{unfiltered.stdout}")
 
         empty = root / "empty.bin"
         empty.write_bytes(b"")
-        refused = run_ropgadget(empty)
-        if refused.returncode == 0 and "pop rdi ; ret" in refused.stdout:
-            raise SystemExit("empty input produced the pop/ret gadget")
+        nothing = run_ropgadget(empty)
+        if "Unique gadgets found: 0" not in nothing.stdout:
+            raise SystemExit(f"expected no gadgets in empty input:\n{nothing.stdout}")
 
-    print("ROPgadget 7.7 found pop rdi ; ret in 5fc3 and not in 5f90c3")
+    print("ROPgadget 7.7 found pop rdi ; ret in 5fc3 and pop rdi ; nop ; ret in 5f90c3")
 
 
 if __name__ == "__main__":
