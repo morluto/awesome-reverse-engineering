@@ -26,7 +26,7 @@ jobs:
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
           python-version: '3.11'
-      - name: Install pinned blackboxprotobuf
-        run: python -m pip install blackboxprotobuf==1.0.1
+      - name: Install pinned bbpb
+        run: python -m pip install bbpb==1.4.2
       - name: Reproduce the bounded example
         run: python examples/resource-intake/blackboxprotobuf_probe.py
