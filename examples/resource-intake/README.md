@@ -128,6 +128,15 @@ python3 examples/resource-intake/pylingual/run.py --pylingual pylingual/.venv/bi
 
 The runner records the resolved compiler versions, disables the optional shared Redis translation cache, and saves per-target stdout/stderr logs for model-download or decompilation failures. PyLingual itself needs Python 3.12 or newer. Hosts using a SOCKS proxy may also need the optional `socksio` transport in the PyLingual environment; this is a transport requirement, not a model or decompiler result. On all three target versions, `classify`, `checksum`, `squares`, and `label` behave like the original. `parse_port` (a `try`/`except` followed by a chained comparison) fails on every version, and PyLingual flags it in both its report and the output file: on 3.11 it does not compile (`Compilation Error`), so the decompiled file as a whole cannot be imported; on 3.12 and 3.13 the file imports, but `parse_port` returns `-2` for `"8080"` instead of `8080` (`Different control flow`). The same results were produced at commit `509ea92` on 2026-10-19, and repeated runs produced identical output.
 
+## Bounded check: bbpb
+
+The official PyPI package for [nccgroup/blackboxprotobuf](https://github.com/nccgroup/blackboxprotobuf) is `bbpb`, not the older `blackboxprotobuf` fork. [`blackboxprotobuf_probe.py`](blackboxprotobuf_probe.py) pins `bbpb==1.4.2`, round-trips a varint and a UTF-8 field, checks that a repeated field becomes a list, and rejects a truncated length-delimited field. `bbpb` infers that UTF-8 payload as a string. This is one hand-built message pair, not a schema corpus.
+
+```bash
+python -m pip install bbpb==1.4.2
+python examples/resource-intake/blackboxprotobuf_probe.py
+```
+
 See the [candidate review](../../docs/priority-candidates.md) for primary sources, documented requirements, and the eighteen entries without execution verification.
 
 ## Separate check: xdis

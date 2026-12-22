@@ -91,6 +91,7 @@ Find a tool by the work you need to do. Each entry describes its purpose; commer
 - [FLOSS](https://github.com/mandiant/flare-floss) - Recovers obfuscated strings, including strings constructed on the stack.
 - [hexvero](https://github.com/maximilianfeix/hexvero) - Statically triages Electron archives and JavaScript bundles for IPC channels, preload bridges, and window settings, plus ELF/Mach-O/PE imports and hardening; its CLI, MCP server, and local web UI require Node.js 22.12+, and pattern-based JavaScript analysis can miss indirect code.
 - [LIEF](https://github.com/lief-project/LIEF) - Parses and modifies executable formats such as PE, ELF, and Mach-O from code; the 0.16.6 bounded example shows that a truncated ELF can return a partial binary object.
+- [Magika](https://github.com/google/magika) - Identifies file types from content with a small local model, useful when an extension is missing or wrong; available as a CLI and a Python library, and reports a type rather than a malware verdict.
 - [Malcat](https://malcat.fr/) - Hex editor and disassembler for triaging unknown files, with 50+ format parsers, embedded-file extraction, YARA scanning, and Python scripting. **Commercial**, with a free Lite edition for non-professional use.
 - [PE-bear](https://github.com/hasherezade/pe-bear) - Graphical PE viewer and editor for a quick first look at headers, sections, imports, and resources, including malformed files.
 - [pefile](https://github.com/erocarrera/pefile) - Python library for reading and editing PE headers, sections, imports, and resources, including malformed files; the bounded 2024.8.26 example checks one hand-built PE32 image and rejects its 40-byte prefix with PEFormatError.
@@ -113,6 +114,7 @@ Find a tool by the work you need to do. Each entry describes its purpose; commer
 - [RetDec](https://github.com/avast/retdec) - Retargetable LLVM-based decompiler for ELF, PE, Mach-O, and other formats; in limited maintenance mode, with little new development.
 - [rev.ng](https://github.com/revng/revng) - LLVM- and QEMU-based binary-analysis framework and decompiler for inspecting and transforming native code; source builds need its documented toolchain.
 - [Rizin](https://github.com/rizinorg/rizin) - Reverse-engineering framework with command-line analysis and reusable libraries.
+- [ROPgadget](https://github.com/JonathanSalwan/ROPgadget) - Command-line search for ROP and JOP gadgets in ELF, PE, Mach-O, and raw binaries across x86, ARM, MIPS, PowerPC, SPARC, and RISC-V, with filters for instructions, byte sequences, and address ranges.
 - [Rubber Room](https://binarybacktrace.com/tools/rubber_room) - Browser PE workbench with x86-64 disassembly, partial Win32 API emulation and experimental C-like pseudocode that may omit program logic; alpha.
 - [Windissect](https://github.com/razecrs/windissect) - Windows/Linux x64 PE/PDB analyzer and C/C++/Rust interface generator with evidence tied to a specific binary build, candidate output and build diffs; typed recovery needs a matching PDB, and runtime probing is Windows-only.
 - [XRef](https://github.com/alex09x/xref) - Command-line cross-references, call graphs, and reconstructed pseudo-C/C# for ELF, Mach-O, and PE binaries (little-endian x86-64, arm64, and ELF/PE i386) and .NET assemblies, with JSON and MCP output for agents; prebuilt for Linux, macOS, and Windows (x86-64 and arm64), while live process inspection is Linux x86-64 only (except `live profile` sampling on Apple Silicon macOS).
@@ -231,6 +233,7 @@ Run samples only in isolated, disposable environments, and follow your organizat
 
 ![A browser displaying a network packet trace](.github/section-art/web-protocols.png)
 
+- [blackboxprotobuf](https://github.com/nccgroup/blackboxprotobuf) - Decodes and re-encodes Protobuf messages without a schema, guessing field types from the wire bytes, so inferred types may need correcting by hand; the official PyPI package is `bbpb`.
 - [boofuzz](https://github.com/jtpereyda/boofuzz) - Python framework for describing a protocol's message fields and sending mutated messages to a target, useful for testing a reconstructed protocol against a live service; crash detection needs a process monitor or restart callback.
 - [Burp Suite](https://portswigger.net/burp) - Intercepting proxy and toolkit for inspecting, replaying, and modifying HTTP and WebSocket traffic. **Commercial**, with a free Community Edition.
 - [Chrome DevTools](https://developer.chrome.com/docs/devtools/) - Browser tools for stepping through JavaScript, inspecting network requests, and examining runtime state.
@@ -381,7 +384,7 @@ Agent integrations expose existing analysis tools or coordinate an investigation
 - [FLARE-On](https://flare-on.com/) - Annual reverse-engineering challenge series with previous challenges and solutions.
 - [Microcorruption](https://microcorruption.com/) - Browser-based embedded security CTF in which you reverse and exploit firmware for simulated MSP430 lock devices with a built-in debugger.
 - [OALabs](https://www.youtube.com/@OALABS) - Video tutorials on malware reverse engineering, unpacking, and analysis tooling.
-- [picoCTF](https://picoctf.org/) - Free CTF platform from Carnegie Mellon University with beginner-friendly reversing, forensics, and binary exploitation challenges, plus a year-round practice gym.
+- [picoCTF](https://cylabacademy.org/) - Free CTF platform from Carnegie Mellon University, now CyLab Security Academy, with beginner-friendly reversing, forensics, and binary exploitation challenges, plus a year-round practice gym.
 - [r/ReverseEngineering](https://www.reddit.com/r/ReverseEngineering/) - Subreddit for sharing reverse-engineering articles, tools, and research.
 - [Reverse Engineering Stack Exchange](https://reverseengineering.stackexchange.com/) - Questions and answers about tools, assembly, executable formats, and analysis techniques.
 - [Root Me](https://www.root-me.org/) - Challenge platform whose categories include binary cracking, app-system exploitation, and forensics.
