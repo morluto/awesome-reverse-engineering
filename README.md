@@ -210,9 +210,9 @@ Run samples only in isolated, disposable environments, and follow your organizat
 
 ## HarmonyOS
 
-- [dayu](https://github.com/hx1997/dayu) - Python parser and experimental decompiler for Ark Bytecode (`.abc`) files used by HarmonyOS and OpenHarmony, with support for control-flow graph generation and pseudocode recovery.
-- [frida-arkts-bridge](https://github.com/hx1997/frida-arkts-bridge) - A pure JavaScript bridge for inspecting ArkTS modules and objects, calling methods, and hooking ArkTS functions and constructors through frida-hmos.
-- [frida-hmos](https://github.com/hx1997/frida-hmos) - A port of Frida to HarmonyOS, providing frida-server and Frida Gadget for dynamic instrumentation on ARM64 devices and x86_64 emulators.
+- [dayu](https://github.com/hx1997/dayu) - Python 3.10+ parser and experimental decompiler for Ark Bytecode (`.abc`) files used by HarmonyOS and OpenHarmony, with support for control-flow graph generation and pseudocode recovery; decompilation also requires the Panda Assembly output of the SDK's `ark_disasm` in addition to the `.abc` file.
+- [frida-arkts-bridge](https://github.com/hx1997/frida-arkts-bridge) - A pure JavaScript bridge for inspecting ArkTS modules and objects, calling methods, and hooking ArkTS functions and constructors through frida-hmos; compatibility depends on the HarmonyOS system build and worker engines are not supported.
+- [frida-hmos](https://github.com/hx1997/frida-hmos) - A port of Frida to HarmonyOS, providing frida-server, which requires root, and Frida Gadget, which requires an app you can rebuild, for dynamic instrumentation on ARM64 devices and x86_64 emulators.
 
 ## Language runtimes and packagers
 
