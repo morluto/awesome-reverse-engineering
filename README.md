@@ -195,6 +195,7 @@ Run samples only in isolated, disposable environments, and follow your organizat
 - [MobSF](https://github.com/MobSF/Mobile-Security-Framework-MobSF) - Automated static and dynamic analysis of Android, iOS, and Windows mobile apps, with a web interface and REST API.
 - [OWASP MASTG](https://mas.owasp.org/MASTG/) - Mobile security testing guidance with Android and iOS reverse-engineering techniques.
 - [Recaf](https://github.com/Col-E/Recaf) - Java bytecode analysis and editing environment.
+- [smali/baksmali](https://github.com/google/smali) - Assembler and disassembler for Android DEX bytecode, including annotations and line numbers, for reading or patching a method when decompiled Java is not enough; Google's fork publishes JARs without bundled dependencies on Google Maven, and the command-line fat JARs are built from source with JDK 11.
 - [Vineflower](https://github.com/Vineflower/vineflower) - Java decompiler focused on modern language features and readable output; requires Java 17 or newer to run current releases.
 
 ## iOS and macOS
