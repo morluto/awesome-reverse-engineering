@@ -1,3 +1,4 @@
+
 # Awesome Reverse Engineering [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
 
 > **Featured: [REA](https://github.com/morluto/rea)** — Agent-oriented reverse-engineering tools, from application behavior to native binaries. By the creators of awesome-reverse-engineering.
@@ -254,6 +255,7 @@ Run samples only in isolated, disposable environments, and follow your organizat
 
 - [avatar2](https://github.com/avatartwo/avatar2) - Coordinates debuggers, emulators, and physical targets for embedded analysis; each endpoint needs its own compatible backend and any associated hardware.
 - [Binwalk](https://github.com/ReFirmLabs/binwalk) - Identifies embedded files and extracts content from firmware images.
+- [CamFirmware](https://camfirmware.com) - Free index of camera firmware, hacks, and custom firmware by model, covering 443 models from 16 brands.
 - [ChipWhisperer](https://github.com/newaetech/chipwhisperer) - Hardware and Python tooling for side-channel power analysis and fault-injection experiments; live capture and glitching require compatible capture and target hardware.
 - [CMSIS-SVD Python parser](https://github.com/cmsis-svd/cmsis-svd) - Parses a CMSIS-SVD register map offline, including inherited widths and field masks; requires Python 3.8+, no longer bundles vendor SVD files since 0.5, and the 0.6 check uses a self-authored device file.
 - [EMBA](https://github.com/e-m-b-a/emba) - Firmware security analyzer that extracts images, runs static and emulation-based checks, and produces reports and SBOMs.
