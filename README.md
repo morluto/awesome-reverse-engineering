@@ -312,6 +312,7 @@ Run samples only in isolated, disposable environments, and follow your organizat
 - [ReversePort](https://github.com/laaielichter/Reverseport) - Game-analysis CLI and MCP server built on REA for engine detection, Godot PCK and Unity bundle inspection, IL2CPP metadata and build diffs, with workflows for agent-written ports; requires a supported Node.js release and a separate local Ghidra, IDA or Hopper installation for native decompilation.
 - [Source 2 Viewer](https://github.com/ValveResourceFormat/ValveResourceFormat) - Parser, decompiler, exporter, and Windows viewer for Valve Source 2 resources and VPK archives; format coverage and export fidelity vary by resource type.
 - [UModel](https://www.gildor.org/en/projects/umodel) - Unreal Engine package viewer and asset exporter for Windows and Linux; game/version compatibility varies, and the official site leaves licensing undetermined.
+- [unity-extractor](https://github.com/maged15/unity-extractor) - Rebuilds an editable Unity project from a built game, with scenes, prefabs, HLSL shaders and C# source; Il2Cpp method recovery is experimental and x64 only, and Direct3D 12 shaders are not read.
 - [vgmstream](https://github.com/vgmstream/vgmstream) - Library and command-line tools for decoding proprietary game-audio streams; supported formats, codec dependencies, and player integrations vary.
 
 <a id="diffing-and-analysis-frameworks"></a>
