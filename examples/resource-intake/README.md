@@ -149,3 +149,16 @@ python3.11 examples/resource-intake/xdis_probe.py
 ```
 
 The probe compiles one function, `probe(n)` returning `n + 7`, and checks that xdis 6.3.0 reports that constant. An unknown magic number is rejected. This is one code object, not other Python versions.
+
+## Separate check: smali/baksmali
+
+This check is not part of `verify.py`. It needs Python 3.11 and Java 17 on `PATH`; the probe downloads the smali 3.0.10 JARs from Google Maven and their runtime dependencies from Maven Central, and checks each SHA-256 before running them. From the repository root:
+
+```bash
+python3.11 examples/resource-intake/smali_probe.py
+```
+
+The probe assembles one method, `addSeven(I)I`, and checks its instruction bytes (`d80001070f00`), line number `42`, checksum, and SHA-1 signature in the DEX without using smali. The disassembly matches the source, including the annotation, and reassembles to the same bytes. This is one DEX 035 class, not an APK, multidex, or OAT input. It also records two limits in 3.0.10:
+
+- `smali assemble` prints an error for an operand that does not fit, writes no DEX, and still exits 0, so a script must check for the output file.
+- `baksmali` disassembles a DEX whose checksum no longer matches its contents without a warning. A 64-byte prefix is rejected.
