@@ -570,7 +570,7 @@
       "next_check": "Document one interface with board revision, applet, electrical setup, and observable output.",
       "sources": [
         "https://raw.githubusercontent.com/GlasgowEmbedded/glasgow/128099194588b0e6b297541f7616601348a50ae1/README.md",
-        "https://glasgow-embedded.org/"
+        "https://raw.githubusercontent.com/GlasgowEmbedded/glasgow/128099194588b0e6b297541f7616601348a50ae1/docs/manual/src/intro.rst"
       ],
       "source_commit": "128099194588b0e6b297541f7616601348a50ae1",
       "license_api": "0BSD",
@@ -583,7 +583,7 @@
       },
       "source_browser_urls": [
         "https://github.com/GlasgowEmbedded/glasgow/blob/128099194588b0e6b297541f7616601348a50ae1/README.md",
-        "https://glasgow-embedded.org/"
+        "https://github.com/GlasgowEmbedded/glasgow/blob/128099194588b0e6b297541f7616601348a50ae1/docs/manual/src/intro.rst"
       ]
     },
     {
